@@ -2,6 +2,7 @@
 node_modules/
 package-lock.json
 yarn.lock
+pnpm-lock.yaml
 
 # Build outputs
 dist/
@@ -10,40 +11,66 @@ build/
 *.exe
 *.dmg
 *.AppImage
+*.deb
+*.rpm
+*.snap
 
 # Database
 *.db
 *.db-shm
 *.db-wal
+*.sqlite
+*.sqlite3
 
-# Environment variables
+# Environment variables & secrets
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
+!.env.*.example
+credentials*.json
+token*.txt
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
 
 # Logs
 logs/
 *.log
 npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# IDE
+# IDE & Editors
 .vscode/
 .idea/
 *.swp
 *.swo
+*.sublime-project
+*.sublime-workspace
 
-# OS
+# OS & Filesystem
 .DS_Store
+**/.DS_Store
 Thumbs.db
+ehthumbs.db
 
 # Electron
 out/
 release/
 
-# Testing
+# Testing & Coverage
 coverage/
 .nyc_output/
 
-# Temporary files
+# Caches & Temporary files
 tmp/
 temp/
+.cache/
+*.eslintcache
+*.tsbuildinfo
+reset-backup-*/
+*.bak
+*.backup
