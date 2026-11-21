@@ -5,6 +5,21 @@ import fs from 'fs';
 import Database from 'better-sqlite3';
 
 const SALT_ROUNDS = 10;
+const isProduction = process.env.NODE_ENV === 'production';
+
+function getSeedPassword(profileName, devFallback, alternateEnvVar = null) {
+  const envVar = `SEED_${profileName.toUpperCase()}_PASSWORD`;
+  if (process.env[envVar]) {
+    return process.env[envVar];
+  }
+  if (alternateEnvVar && process.env[alternateEnvVar]) {
+    return process.env[alternateEnvVar];
+  }
+  if (!isProduction) {
+    return devFallback;
+  }
+  return null;
+}
 
 // Perfiles de testing con sus datos
 const profiles = [
@@ -12,7 +27,7 @@ const profiles = [
     name: 'contador',
     user: {
       username: 'contador',
-      password: 'contador123',
+      password: getSeedPassword('contador', 'contador123'),
       email: 'contador@test.cl'
     },
     config: {
@@ -27,7 +42,7 @@ const profiles = [
     name: 'empresa',
     user: {
       username: 'empresa',
-      password: 'empresa123',
+      password: getSeedPassword('empresa', 'empresa123'),
       email: 'empresa@test.cl'
     },
     config: {
@@ -49,7 +64,7 @@ const profiles = [
     name: 'personaA',
     user: {
       username: 'honorarios',
-      password: 'honorarios123',
+      password: getSeedPassword('personaA', 'honorarios123', 'SEED_HONORARIOS_PASSWORD'),
       email: 'honorarios@test.cl'
     },
     config: {
@@ -72,7 +87,7 @@ const profiles = [
     name: 'personaB',
     user: {
       username: 'comerciante',
-      password: 'comerciante123',
+      password: getSeedPassword('personaB', 'comerciante123', 'SEED_COMERCIANTE_PASSWORD'),
       email: 'comerciante@test.cl'
     },
     config: {
@@ -283,6 +298,11 @@ async function seedProfile(profile) {
     createTablesForSeed(db);
     console.log(`   ✅ Tables created`);
     
+    // Validar contraseña
+    if (!profile.user.password) {
+      throw new Error(`Contraseña no configurada para el perfil "${profile.name}". En producción debe definirse mediante variable de entorno (ej. SEED_${profile.name.toUpperCase()}_PASSWORD).`);
+    }
+
     // Insertar usuario
     const hashedPassword = await bcrypt.hash(profile.user.password, SALT_ROUNDS);
     const now = new Date().toISOString();
