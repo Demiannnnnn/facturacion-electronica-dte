@@ -1,10 +1,10 @@
-const { ipcMain } = require('electron');
-const { getAPIClient } = require('../services/api-client');
+import { ipcMain } from 'electron';
+import { getAPIClient } from '../services/api-client.js';
 
 /**
  * Handlers IPC para integración con SII
  */
-function registerSIIHandlers() {
+export function registerSIIHandlers() {
     const api = getAPIClient();
 
     // Enviar DTE al SII
@@ -51,5 +51,3 @@ function registerSIIHandlers() {
 
     console.log('SII IPC handlers registered');
 }
-
-module.exports = { registerSIIHandlers };

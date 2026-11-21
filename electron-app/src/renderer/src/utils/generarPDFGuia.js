@@ -293,9 +293,11 @@ export async function abrirPDFGuiaGuardado(pdfPath) {
     }
 }
 
-/**
- * Formatea una fecha ISO a formato chileno
- */
+export {
+    guardarPDFGuiaEnDisco as guardarPDFEnDisco,
+    abrirPDFGuiaGuardado as abrirPDFGuardado
+};
+
 function formatearFecha(fechaISO) {
     if (!fechaISO) return '';
 

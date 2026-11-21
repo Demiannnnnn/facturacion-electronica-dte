@@ -564,20 +564,6 @@ const styles = {
     width: '100%',
     boxSizing: 'border-box'
   },
-  label: {
-    fontSize: '13px',
-    fontWeight: '600',
-    color: '#4a5568'
-  },
-  input: {
-    padding: '10px 12px',
-    fontSize: '14px',
-    border: '1px solid #cbd5e0',
-    borderRadius: '6px',
-    outline: 'none',
-    transition: 'border-color 0.2s',
-    backgroundColor: 'white'
-  },
   strengthIndicator: {
     fontSize: '12px',
     fontWeight: '600',

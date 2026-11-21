@@ -16,9 +16,15 @@ export function registerHelpHandlers() {
             if (process.env.NODE_ENV === 'development' || !app.isPackaged) {
                 // Desarrollo: subir desde electron-app/src/main hasta la raíz del proyecto
                 manualPath = path.join(appPath, '../../docs/08-MANUAL_USUARIO.md');
+                if (!fs.existsSync(manualPath)) {
+                    manualPath = path.join(appPath, '../../docs/deprecated/08-MANUAL_USUARIO.md');
+                }
             } else {
                 // Producción: buscar en resources
                 manualPath = path.join(process.resourcesPath, 'docs/08-MANUAL_USUARIO.md');
+                if (!fs.existsSync(manualPath)) {
+                    manualPath = path.join(process.resourcesPath, 'docs/deprecated/08-MANUAL_USUARIO.md');
+                }
             }
 
             // Verificar que el archivo existe

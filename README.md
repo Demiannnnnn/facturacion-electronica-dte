@@ -33,7 +33,7 @@ Sistema de escritorio multiplataforma para gestión de facturación electrónica
 - **Exportación Mejorada:** Botones para exportar a Excel y PDF con diseño profesional
 - **Diseño Moderno:** CSS completamente renovado con gradientes, animaciones y diseño responsive
 
-**[Ver Guía Rápida](docs/GUIA_RAPIDA_CUENTAS_COBRAR.md)** | **[Documentación Completa](docs/MEJORAS_CUENTAS_COBRAR.md)**
+**[Ver Guía Rápida](docs/implementado/GUIA_RAPIDA_CUENTAS_COBRAR.md)** | **[Documentación Completa](docs/implementado/MEJORAS_CUENTAS_COBRAR.md)**
 
 ---
 
@@ -74,17 +74,18 @@ La aplicación se abrirá automáticamente.
 
 ### Para Usuarios
 
-- **[Manual de Usuario](docs/08-MANUAL_USUARIO.md)** - Guía paso a paso para usar la aplicación
-- **[Funcionalidades](docs/06-FUNCIONALIDADES.md)** - Lista completa de características
+- **[Manual de Usuario](docs/deprecated/08-MANUAL_USUARIO.md)** - Guía paso a paso para usar la aplicación
+- **[Funcionalidades](docs/deprecated/06-FUNCIONALIDADES.md)** - Lista completa de características
 
 ### Para Desarrolladores
 
 - **[00-ÍNDICE](docs/00-INDICE.md)** - Índice maestro de toda la documentación
-- **[01-Visión General](docs/01-VISION_GENERAL.md)** - Overview del proyecto
-- **[02-Arquitectura](docs/02-ARQUITECTURA.md)** - Arquitectura del sistema
-- **[03-Base de Datos](docs/03-BASE_DE_DATOS.md)** - Esquema completo de BD
-- **[07-Manual Técnico](docs/07-MANUAL_TECNICO.md)** - Guía para desarrolladores
-- **[09-Roadmap](docs/09-ROADMAP.md)** - Plan de desarrollo
+- **[00-ÍNDICE V2](docs/00-INDICE_V2.md)** - Índice de arquitectura v2.0
+- **[01-Visión General](docs/deprecated/01-VISION_GENERAL.md)** - Overview del proyecto
+- **[02-Arquitectura](docs/deprecated/02-ARQUITECTURA.md)** - Arquitectura del sistema
+- **[03-Base de Datos](docs/deprecated/03-BASE_DE_DATOS.md)** - Esquema completo de BD
+- **[07-Manual Técnico](docs/deprecated/07-MANUAL_TECNICO.md)** - Guía para desarrolladores
+- **[09-Roadmap](docs/deprecated/09-ROADMAP.md)** - Plan de desarrollo
 
 ---
 
@@ -98,7 +99,7 @@ La aplicación se abrirá automáticamente.
 - **Vite** 5.0.8 - Build tool y dev server
 
 ### Backend (Main Process)
-- **Electron** 28.1.0 - Framework desktop
+- **Electron** 28.3.3 - Framework desktop
 - **better-sqlite3** 9.2.2 - Base de datos SQLite
 - **bcrypt** 6.0.0 - Hash de contraseñas
 - **jsPDF** 2.5.2 - Generación de PDFs
@@ -153,10 +154,19 @@ Ver [Roadmap completo](docs/09-ROADMAP.md) para más detalles.
 ## 🔧 Comandos de Desarrollo
 
 ```bash
-# Desarrollo
+# Desarrollo general
 npm run dev              # Ejecutar app en desarrollo (Vite + Electron)
 npm run dev:vite        # Solo frontend (puerto 5173)
 npm run dev:electron    # Solo Electron
+
+# Perfiles de desarrollo específicos
+npm run dev:contador    # Iniciar con perfil CONTADOR
+npm run dev:empresa     # Iniciar con perfil EMPRESA
+npm run dev:personaA    # Iniciar con perfil PERSONA NATURAL A (Honorarios)
+npm run dev:personaB    # Iniciar con perfil PERSONA NATURAL B (Comerciante)
+
+# Inicialización de datos (seed)
+npm run seed:all        # Cargar perfiles de prueba en bases locales
 
 # Build
 npm run build:renderer  # Build del frontend (Vite)
@@ -165,6 +175,7 @@ npm start               # Ejecutar versión empaquetada
 
 # Utilidades
 npx electron-rebuild -f -w better-sqlite3  # Recompilar nativos
+npm run reset           # Reiniciar app y base de datos local
 ```
 
 ---
@@ -172,39 +183,44 @@ npx electron-rebuild -f -w better-sqlite3  # Recompilar nativos
 ## 📁 Estructura del Proyecto
 
 ```
-Sistema-facturaje-inventario/
+facturacion-electronica-dte/
 ├── electron-app/              # Aplicación Electron
+│   ├── scripts/              # Scripts de utilidades y seed
 │   ├── src/
 │   │   ├── main/             # Proceso principal (Node.js)
 │   │   │   ├── database/     # Conexión y schema SQLite
-│   │   │   ├── ipc/          # Handlers IPC (auth, clientes, facturas, etc.)
-│   │   │   ├── services/     # Servicios (PDF, XML, Excel)
-│   │   │   └── utils/        # Utilidades
+│   │   │   ├── ipc/          # Handlers IPC (auth, clientes, facturas, folios, etc.)
+│   │   │   ├── services/     # Servicios (PDF, XML, Excel, API client)
+│   │   │   └── utils/        # Utilidades (logger, session)
 │   │   ├── preload/          # Script de preload (bridge seguro)
 │   │   └── renderer/         # UI React
 │   │       └── src/
-│   │           ├── pages/    # Páginas de la app
+│   │           ├── pages/    # Páginas de la app (Auth, Cliente, Contador, Facturas, etc.)
 │   │           ├── components/ # Componentes reutilizables
-│   │           ├── context/  # Context API
-│   │           └── utils/    # Utilidades de frontend
+│   │           ├── context/  # Context API (AuthContext)
+│   │           └── utils/    # Utilidades frontend (generarPDF, validaciones)
+│   ├── XMLs/                 # Muestras XML DTE
+│   ├── .env.example          # Plantilla de variables de entorno (desarrollo)
+│   ├── .env.production.example # Plantilla de variables de entorno (producción)
 │   ├── vite.config.js
 │   ├── electron-builder.yml
 │   └── package.json
 │
-├── server/                    # Backend (Node.js/Express)
-│   └── src/
-│       └── index.js          # API server (en desarrollo)
-│
 ├── docs/                      # Documentación completa
 │   ├── 00-INDICE.md          # Índice maestro
-│   ├── 01-VISION_GENERAL.md  # Overview
-│   ├── 03-BASE_DE_DATOS.md   # Schema BD
-│   ├── 06-FUNCIONALIDADES.md # Features
-│   ├── 09-ROADMAP.md         # Roadmap
+│   ├── 00-INDICE_V2.md       # Índice V2
+│   ├── implementado/         # Guías de módulos implementados
+│   ├── deprecated/           # Documentación de referencia previa
+│   ├── v2.0-planificacion/   # Planificación versión 2.0
 │   └── CHANGELOG.md          # Historial de cambios
 │
+├── .env.example               # Referencia rápida de variables de entorno
+├── AGENTS.md                  # Guía para agentes y desarrolladores
 ├── README.md                  # Este archivo
-└── PROXIMOS_PASOS.md         # Próximos pasos de desarrollo
+├── README_V2.md               # Visión y arquitectura v2.0
+├── reset-all-profiles.sh      # Script para limpiar bases de datos de perfiles
+├── reset-default-db.sh        # Script para limpiar base de datos por defecto
+└── testing.md                 # Guía y perfiles de testing
 ```
 
 ---

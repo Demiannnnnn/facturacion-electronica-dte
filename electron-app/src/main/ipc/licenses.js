@@ -1,7 +1,7 @@
-const { ipcMain } = require('electron');
-const { getAPIClient } = require('../services/api-client');
-const os = require('os');
-const crypto = require('crypto');
+import { ipcMain } from 'electron';
+import { getAPIClient } from '../services/api-client.js';
+import os from 'os';
+import crypto from 'crypto';
 
 /**
  * Genera un ID único de la máquina
@@ -18,7 +18,7 @@ function getMachineId() {
 /**
  * Handlers IPC para sistema de licencias
  */
-function registerLicenseHandlers() {
+export function registerLicenseHandlers() {
     const api = getAPIClient();
 
     // Validar licencia
@@ -55,5 +55,3 @@ function registerLicenseHandlers() {
 
     console.log('License IPC handlers registered');
 }
-
-module.exports = { registerLicenseHandlers };

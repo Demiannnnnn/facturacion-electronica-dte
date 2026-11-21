@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import FormularioGuia from '../../components/guias/FormularioGuia';
-import { generarPDFGuia } from '../../utils/generarPDFGuia';
+import { generarPDFGuia, guardarPDFEnDisco, abrirPDFGuardado } from '../../utils/generarPDFGuia';
 import { formatearRut } from '../../utils/validaciones';
 
 function Guias() {
@@ -64,13 +64,11 @@ function Guias() {
       const result = await window.api.guias.getById(data.id);
       if (result.success) {
         const pdf = await generarPDFGuia(result.data, emisor);
-        const { guardarPDFEnDisco } = await import('../../utils/generarPDFGuia');
         const pdfPath = await guardarPDFEnDisco(pdf, result.data.folio);
         await window.api.guias.updatePDFPath({
           id: data.id,
           pdfPath: pdfPath
         });
-        const { abrirPDFGuardado } = await import('../../utils/generarPDFGuia');
         await abrirPDFGuardado(pdfPath);
       }
       setView('list');
@@ -86,11 +84,9 @@ function Guias() {
       if (result.success) {
         const guia = result.data;
         if (guia.pdf_path) {
-          const { abrirPDFGuardado } = await import('../../utils/generarPDFGuia');
           await abrirPDFGuardado(guia.pdf_path);
         } else {
           const pdf = await generarPDFGuia(guia, emisor);
-          const { guardarPDFEnDisco, abrirPDFGuardado } = await import('../../utils/generarPDFGuia');
           const pdfPath = await guardarPDFEnDisco(pdf, guia.folio);
           await window.api.guias.updatePDFPath({
             id: guiaId,
