@@ -1,5 +1,16 @@
 {
-  "dependencies": {
-    "node-fetch": "^2.7.0"
+  "name": "facturacion-electronica-dte",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de facturación electrónica B2B para Chile",
+  "scripts": {
+    "dev": "npm --prefix electron-app run dev",
+    "dev:contador": "npm --prefix electron-app run dev:contador",
+    "dev:empresa": "npm --prefix electron-app run dev:empresa",
+    "dev:personaA": "npm --prefix electron-app run dev:personaA",
+    "dev:personaB": "npm --prefix electron-app run dev:personaB",
+    "build:renderer": "npm --prefix electron-app run build:renderer",
+    "build": "npm --prefix electron-app run build",
+    "seed:all": "npm --prefix electron-app run seed:all"
   }
 }
