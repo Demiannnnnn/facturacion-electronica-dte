@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import FormularioFactura from '../../components/facturas/FormularioFactura';
-import { generarPDFFactura, abrirPDF } from '../../utils/generarPDF';
+import { generarPDFFactura, abrirPDF, guardarPDFEnDisco, abrirPDFGuardado } from '../../utils/generarPDF';
 import { formatearRut } from '../../utils/validaciones';
 
 function Facturas() {
@@ -65,13 +65,11 @@ function Facturas() {
       const result = await window.api.facturas.getById(data.id);
       if (result.success) {
         const pdf = await generarPDFFactura(result.data, emisor);
-        const { guardarPDFEnDisco } = await import('../../utils/generarPDF');
         const pdfPath = await guardarPDFEnDisco(pdf, result.data.folio);
         await window.api.facturas.updatePDFPath({
           id: data.id,
           pdfPath: pdfPath
         });
-        const { abrirPDFGuardado } = await import('../../utils/generarPDF');
         await abrirPDFGuardado(pdfPath);
       }
       setView('list');
@@ -87,11 +85,9 @@ function Facturas() {
       if (result.success) {
         const factura = result.data;
         if (factura.pdf_path) {
-          const { abrirPDFGuardado } = await import('../../utils/generarPDF');
           await abrirPDFGuardado(factura.pdf_path);
         } else {
           const pdf = await generarPDFFactura(factura, emisor);
-          const { guardarPDFEnDisco, abrirPDFGuardado } = await import('../../utils/generarPDF');
           const pdfPath = await guardarPDFEnDisco(pdf, factura.folio);
           await window.api.facturas.updatePDFPath({
             id: facturaId,

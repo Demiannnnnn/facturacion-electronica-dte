@@ -434,7 +434,7 @@ function ClienteDashboard() {
 
       {/* Facturas recientes */}
       <div style={styles.recentSection}>
-        <h3 style={styles.sectionTitle}>Facturas Recientes</h3>
+        <h3 style={styles.recentSectionTitle}>Facturas Recientes</h3>
         {facturasRecientes.length > 0 ? (
           <div style={styles.tableContainer}>
             <table style={styles.table}>
@@ -666,7 +666,7 @@ const styles = {
     padding: '24px',
     boxShadow: '0 1px 3px rgba(0,0,0,0.1)'
   },
-  sectionTitle: {
+  recentSectionTitle: {
     fontSize: '18px',
     fontWeight: '600',
     color: '#1f2937',
